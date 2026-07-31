@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ASCIIWallpaperStudio.App.ViewModels"
+        x:Class="ASCIIWallpaperStudio.App.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="ASCII Wallpaper Studio"
+        Width="1200" Height="750">
+    <Grid ColumnDefinitions="*,*" Margin="12" RowDefinitions="Auto,*">
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
+            <Button Content="Open Image..." Command="{Binding PickImageCommand}" IsEnabled="{Binding !IsBusy}"/>
+            <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="Gray"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Grid.Column="0" Margin="0,0,6,0">
+            <TextBlock DockPanel.Dock="Top" Text="Source Image" Margin="0,0,0,8" FontWeight="Bold"/>
+            <Border BorderBrush="Gray" BorderThickness="1">
+                <Image Source="{Binding SourceImage}" Stretch="Uniform"/>
+            </Border>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Grid.Column="1" Margin="6,0,0,0">
+            <TextBlock DockPanel.Dock="Top" Text="ASCII Preview" Margin="0,0,0,8" FontWeight="Bold"/>
+            <Border BorderBrush="Gray" BorderThickness="1">
+                <Image Source="{Binding AsciiPreview}" Stretch="Uniform"/>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>
