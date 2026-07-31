@@ -4,6 +4,6 @@ namespace ASCIIWallpaperStudio.Core.Interfaces;
 
 public interface IGrayscaleConverter
 {
-    /// <summary>Resizes to the target grid dimensions and converts to a luminance buffer in one pass.</summary>
-    GrayscaleImage Convert(DecodedImage image, int targetColumns, int targetRows);
+    /// <summary>Converts to a luminance buffer. The image is assumed to already be at the target grid size.</summary>
+    GrayscaleImage Convert(DecodedImage image);
 }

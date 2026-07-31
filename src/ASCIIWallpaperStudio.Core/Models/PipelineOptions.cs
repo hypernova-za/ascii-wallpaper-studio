@@ -6,7 +6,11 @@ public sealed record PipelineOptions(
     string FontFamily,
     float FontSize,
     RgbaColor TextColor,
-    RgbaColor BackgroundColor)
+    RgbaColor BackgroundColor,
+    float Contrast,
+    float Brightness,
+    float Gamma,
+    float SharpenAmount)
 {
     public static PipelineOptions Default { get; } = new(
         Columns: 160,
@@ -14,5 +18,9 @@ public sealed record PipelineOptions(
         FontFamily: "Menlo",
         FontSize: 14f,
         TextColor: RgbaColor.White,
-        BackgroundColor: RgbaColor.Black);
+        BackgroundColor: RgbaColor.Black,
+        Contrast: 1f,
+        Brightness: 0f,
+        Gamma: 1f,
+        SharpenAmount: 0f);
 }

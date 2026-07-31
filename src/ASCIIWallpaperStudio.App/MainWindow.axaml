@@ -1,11 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:ASCIIWallpaperStudio.App.ViewModels"
+        xmlns:models="using:ASCIIWallpaperStudio.Core.Models"
         x:Class="ASCIIWallpaperStudio.App.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="ASCII Wallpaper Studio"
-        Width="1200" Height="750">
-    <Grid ColumnDefinitions="*,*" Margin="12" RowDefinitions="Auto,*">
+        Width="1200" Height="850">
+    <Grid ColumnDefinitions="*,*" Margin="12" RowDefinitions="Auto,*,Auto">
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
             <Button Content="Open Image..." Command="{Binding PickImageCommand}" IsEnabled="{Binding !IsBusy}"/>
             <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="Gray"/>
@@ -24,5 +25,55 @@
                 <Image Source="{Binding AsciiPreview}" Stretch="Uniform"/>
             </Border>
         </DockPanel>
+
+        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="Gray" BorderThickness="1" Margin="0,12,0,0" Padding="12">
+            <WrapPanel Orientation="Horizontal">
+                <StackPanel Width="160" Margin="0,0,16,8">
+                    <TextBlock Text="{Binding Columns, StringFormat='Columns: {0}'}"/>
+                    <Slider Minimum="40" Maximum="400" Value="{Binding Columns}"/>
+                </StackPanel>
+
+                <StackPanel Width="160" Margin="0,0,16,8">
+                    <TextBlock Text="{Binding Contrast, StringFormat='Contrast: {0:0.00}'}"/>
+                    <Slider Minimum="0" Maximum="2" Value="{Binding Contrast}"/>
+                </StackPanel>
+
+                <StackPanel Width="160" Margin="0,0,16,8">
+                    <TextBlock Text="{Binding Brightness, StringFormat='Brightness: {0:0}'}"/>
+                    <Slider Minimum="-255" Maximum="255" Value="{Binding Brightness}"/>
+                </StackPanel>
+
+                <StackPanel Width="160" Margin="0,0,16,8">
+                    <TextBlock Text="{Binding Gamma, StringFormat='Gamma: {0:0.00}'}"/>
+                    <Slider Minimum="0.1" Maximum="3" Value="{Binding Gamma}"/>
+                </StackPanel>
+
+                <StackPanel Width="160" Margin="0,0,16,8">
+                    <TextBlock Text="{Binding SharpenAmount, StringFormat='Sharpen: {0:0.0}'}"/>
+                    <Slider Minimum="0" Maximum="10" Value="{Binding SharpenAmount}"/>
+                </StackPanel>
+
+                <StackPanel Width="160" Margin="0,0,16,8">
+                    <TextBlock Text="Character Set"/>
+                    <ComboBox ItemsSource="{Binding CharacterSetPresets}" SelectedItem="{Binding SelectedCharacterSet}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:AsciiCharacterSet">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Width="110" Margin="0,0,16,8">
+                    <TextBlock Text="Text Color"/>
+                    <ColorPicker Color="{Binding TextColor}"/>
+                </StackPanel>
+
+                <StackPanel Width="110" Margin="0,0,16,8">
+                    <TextBlock Text="Background Color"/>
+                    <ColorPicker Color="{Binding BackgroundColor}"/>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
     </Grid>
 </Window>

@@ -10,17 +10,26 @@ public sealed class AsciiPipeline : IAsciiPipeline
     private const double GlyphAspectRatio = 0.55;
 
     private readonly IImageLoader _imageLoader;
+    private readonly ITonalAdjustmentProcessor _tonalAdjustmentProcessor;
+    private readonly IImageSharpener _imageSharpener;
+    private readonly IImageResizer _imageResizer;
     private readonly IGrayscaleConverter _grayscaleConverter;
     private readonly IAsciiMapper _asciiMapper;
     private readonly IAsciiRenderer _asciiRenderer;
 
     public AsciiPipeline(
         IImageLoader imageLoader,
+        ITonalAdjustmentProcessor tonalAdjustmentProcessor,
+        IImageSharpener imageSharpener,
+        IImageResizer imageResizer,
         IGrayscaleConverter grayscaleConverter,
         IAsciiMapper asciiMapper,
         IAsciiRenderer asciiRenderer)
     {
         _imageLoader = imageLoader;
+        _tonalAdjustmentProcessor = tonalAdjustmentProcessor;
+        _imageSharpener = imageSharpener;
+        _imageResizer = imageResizer;
         _grayscaleConverter = grayscaleConverter;
         _asciiMapper = asciiMapper;
         _asciiRenderer = asciiRenderer;
@@ -31,8 +40,15 @@ public sealed class AsciiPipeline : IAsciiPipeline
         var image = await _imageLoader.LoadAsync(imagePath, cancellationToken).ConfigureAwait(false);
         cancellationToken.ThrowIfCancellationRequested();
 
+        image = _tonalAdjustmentProcessor.Apply(image, options.Contrast, options.Brightness, options.Gamma);
+        image = _imageSharpener.Sharpen(image, options.SharpenAmount);
+        cancellationToken.ThrowIfCancellationRequested();
+
         var rows = ComputeRows(image, options.Columns);
-        var grayscale = _grayscaleConverter.Convert(image, options.Columns, rows);
+        image = _imageResizer.Resize(image, options.Columns, rows);
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var grayscale = _grayscaleConverter.Convert(image);
         var grid = _asciiMapper.Map(grayscale, options.CharacterSet);
         var renderOptions = new RenderOptions(options.FontFamily, options.FontSize, options.TextColor, options.BackgroundColor);
 

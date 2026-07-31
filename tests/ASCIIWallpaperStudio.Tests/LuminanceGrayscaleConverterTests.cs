@@ -1,5 +1,5 @@
+using ASCIIWallpaperStudio.Core.Grayscale;
 using ASCIIWallpaperStudio.Core.Models;
-using ASCIIWallpaperStudio.ImageProcessing;
 using Xunit;
 
 namespace ASCIIWallpaperStudio.Tests;
@@ -13,7 +13,7 @@ public class LuminanceGrayscaleConverterTests
     {
         var image = SolidColor(4, 4, 0, 0, 0);
 
-        var result = _converter.Convert(image, targetColumns: 4, targetRows: 4);
+        var result = _converter.Convert(image);
 
         Assert.All(result.Luminance, value => Assert.Equal(0, value));
     }
@@ -23,7 +23,7 @@ public class LuminanceGrayscaleConverterTests
     {
         var image = SolidColor(4, 4, 255, 255, 255);
 
-        var result = _converter.Convert(image, targetColumns: 4, targetRows: 4);
+        var result = _converter.Convert(image);
 
         Assert.All(result.Luminance, value => Assert.Equal(255, value));
     }
@@ -33,18 +33,18 @@ public class LuminanceGrayscaleConverterTests
     {
         var image = SolidColor(2, 2, 255, 0, 0);
 
-        var result = _converter.Convert(image, targetColumns: 2, targetRows: 2);
+        var result = _converter.Convert(image);
 
-        // Rec. 709: 0.2126*255 = 54.213 -> truncates to 54.
+        // Rec. 709: 0.2126*255 = 54.213 -> rounds to 54.
         Assert.All(result.Luminance, value => Assert.Equal(54, value));
     }
 
     [Fact]
-    public void Convert_ResizesToRequestedGridDimensions()
+    public void Convert_PreservesImageDimensions()
     {
-        var image = SolidColor(200, 100, 128, 128, 128);
+        var image = SolidColor(40, 15, 128, 128, 128);
 
-        var result = _converter.Convert(image, targetColumns: 40, targetRows: 15);
+        var result = _converter.Convert(image);
 
         Assert.Equal(40, result.Width);
         Assert.Equal(15, result.Height);

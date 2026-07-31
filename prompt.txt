@@ -1,0 +1,629 @@
+I think this is a fantastic project because it has a well-defined scope, touches on interesting image-processing techniques, and the result is something genuinely useful. I'd also recommend designing it as a **library first, UI second**. That way you can later build a CLI, desktop app, or web app on top of the same rendering engine.
+
+Here's the prompt I'd give Codex.
+
+# Project: ASCII Wallpaper Studio
+
+You are a senior C#/.NET software architect.
+
+Your task is to design and implement a production-quality desktop application called **ASCII Wallpaper Studio**.
+
+The application converts photographs and artwork into beautiful high-resolution ASCII art wallpapers.
+
+This is **not** a terminal ASCII converter.
+
+The output must be a professionally rendered PNG/JPEG where every ASCII character is rendered using a high-quality monospaced font.
+
+---
+
+# Technology Requirements
+
+Use:
+
+* .NET 10
+* C#
+* Avalonia UI (cross-platform)
+* SkiaSharp for rendering
+* ImageSharp for image processing
+* CommunityToolkit.Mvvm
+* Dependency Injection
+* Microsoft.Extensions.Hosting
+* System.Text.Json
+* Async/await throughout
+
+Do NOT use WinForms or WPF.
+
+---
+
+# Architecture
+
+Follow Clean Architecture.
+
+Projects:
+
+ASCIIWallpaperStudio
+
+ASCIIWallpaperStudio.UI
+
+ASCIIWallpaperStudio.Core
+
+ASCIIWallpaperStudio.Rendering
+
+ASCIIWallpaperStudio.ImageProcessing
+
+ASCIIWallpaperStudio.Infrastructure
+
+ASCIIWallpaperStudio.Tests
+
+---
+
+# Design Goals
+
+The project must be:
+
+* highly modular
+* testable
+* extensible
+* fast
+* memory efficient
+* support very large output resolutions (up to 8K)
+
+Avoid giant classes.
+
+Keep responsibilities separated.
+
+Everything should use dependency injection.
+
+---
+
+# Processing Pipeline
+
+Image
+
+↓
+
+Crop
+
+↓
+
+Resize
+
+↓
+
+Contrast
+
+↓
+
+Brightness
+
+↓
+
+Gamma
+
+↓
+
+Sharpen
+
+↓
+
+Optional edge enhancement
+
+↓
+
+Grayscale
+
+↓
+
+ASCII conversion
+
+↓
+
+Color mapping
+
+↓
+
+Rendering
+
+↓
+
+Wallpaper
+
+Each stage should be its own service.
+
+---
+
+# Features
+
+## Load Images
+
+Support:
+
+PNG
+
+JPEG
+
+WEBP
+
+BMP
+
+GIF (first frame)
+
+TIFF
+
+Drag-and-drop support.
+
+---
+
+## Wallpaper Presets
+
+Support:
+
+1920x1080
+
+2560x1440
+
+3840x2160
+
+5120x2880
+
+7680x4320
+
+3440x1440
+
+5120x1440
+
+Custom resolution
+
+---
+
+## Cropping
+
+Fit
+
+Fill
+
+Stretch
+
+Manual crop rectangle
+
+Center crop
+
+---
+
+## Image Adjustments
+
+Brightness
+
+Contrast
+
+Gamma
+
+Exposure
+
+Saturation
+
+Sharpen
+
+Blur
+
+Noise reduction
+
+Edge detection
+
+Posterize
+
+Invert
+
+Histogram equalization
+
+---
+
+# ASCII Engine
+
+Create an extensible character mapping system.
+
+Default presets:
+
+Classic
+
+```
+@%#*+=-:.
+```
+
+Dense
+
+```
+@$B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,^`.
+```
+
+Blocks
+
+```
+█▓▒░
+```
+
+Unicode
+
+Braille
+
+Binary
+
+Hexadecimal
+
+Minimal
+
+Custom
+
+Users must be able to create their own character sets.
+
+---
+
+# Character Mapping
+
+Support:
+
+Luminance mapping
+
+Histogram equalization
+
+Adaptive mapping
+
+Dithering
+
+Floyd–Steinberg dithering
+
+Ordered dithering
+
+Character frequency weighting
+
+---
+
+# Color Modes
+
+Black
+
+White
+
+Monochrome
+
+ANSI
+
+Full RGB
+
+Gradient
+
+Palette limited
+
+Terminal Green
+
+Amber
+
+Blue
+
+Cyberpunk
+
+Matrix
+
+Custom palette
+
+---
+
+# Rendering
+
+Render with SkiaSharp.
+
+Support:
+
+JetBrains Mono
+
+Cascadia Code
+
+IBM Plex Mono
+
+Fira Code
+
+Consolas
+
+Courier Prime
+
+Custom font
+
+Options:
+
+Character spacing
+
+Line spacing
+
+Kerning
+
+Margins
+
+Padding
+
+Letter spacing
+
+Anti-aliasing
+
+Subpixel rendering
+
+Text glow
+
+Drop shadow
+
+Outline
+
+Emboss
+
+---
+
+# Backgrounds
+
+Solid color
+
+Gradient
+
+Image
+
+Blurred source image
+
+Noise
+
+Paper
+
+Glass
+
+Transparent
+
+---
+
+# Effects
+
+Glow
+
+Bloom
+
+CRT
+
+Scanlines
+
+Vignette
+
+Chromatic aberration
+
+Film grain
+
+Pixelation
+
+Matrix rain
+
+Terminal
+
+Blueprint
+
+Cyberpunk
+
+Retro
+
+Minimal
+
+---
+
+# Rendering Modes
+
+Standard
+
+High Quality
+
+Ultra Quality
+
+GPU accelerated (future interface only)
+
+---
+
+# Export
+
+PNG
+
+JPEG
+
+WEBP
+
+SVG
+
+PDF
+
+Clipboard
+
+Batch export
+
+---
+
+# Profiles
+
+Allow saving and loading presets as JSON.
+
+Include:
+
+Image settings
+
+Character set
+
+Colors
+
+Resolution
+
+Font
+
+Effects
+
+Output settings
+
+---
+
+# Batch Processing
+
+Process entire folders.
+
+Support recursive directories.
+
+Naming templates.
+
+Overwrite protection.
+
+Progress reporting.
+
+Cancellation.
+
+---
+
+# Performance
+
+Use parallel processing where appropriate.
+
+Avoid unnecessary allocations.
+
+Support cancellation tokens.
+
+Cache glyph measurements.
+
+Cache rendered glyphs.
+
+Reuse buffers.
+
+---
+
+# UI
+
+Modern dark theme.
+
+Layout:
+
+---
+
+Toolbar
+
+---
+
+Image Preview | Live ASCII Preview
+
+|
+
+|
+
+---
+
+Settings Panel
+
+---
+
+Export Button
+
+Live preview updates automatically.
+
+Resizable panels.
+
+Zoom support.
+
+Mouse wheel zoom.
+
+Pan.
+
+Fit to screen.
+
+---
+
+# Future Plugin System
+
+Design interfaces for:
+
+New renderers
+
+New filters
+
+New character mappers
+
+New export formats
+
+Future AI enhancements
+
+---
+
+# Testing
+
+Unit tests for:
+
+Character mapping
+
+Histogram calculations
+
+Image resizing
+
+Rendering
+
+Color mapping
+
+Profile serialization
+
+Use xUnit.
+
+Aim for over 90% coverage in the Core project.
+
+---
+
+# Documentation
+
+Generate:
+
+README
+
+Architecture diagram (Mermaid)
+
+Folder structure
+
+Developer guide
+
+Extension guide
+
+---
+
+# Implementation Strategy
+
+Do NOT generate everything at once.
+
+Implement incrementally.
+
+Begin with:
+
+1. Solution structure
+
+2. Project creation
+
+3. Dependency setup
+
+4. Core interfaces
+
+5. Image loading
+
+6. Basic grayscale conversion
+
+7. Basic ASCII conversion
+
+8. Render ASCII to PNG using SkiaSharp
+
+9. Minimal Avalonia UI
+
+10. Live preview
+
+Only move to the next feature after the previous one is complete and compiling.
+
+After each milestone:
+
+* explain design decisions
+* suggest improvements
+* keep commits small and logical
+* avoid placeholders when possible
+* ensure the application builds successfully before adding new functionality.
+
+One suggestion I'd add after getting the basic version working is a feature that most ASCII tools don't have: **semantic character mapping**. Instead of choosing characters purely by brightness, the app could analyze each image block for edge direction and texture, then pick characters that better represent the underlying structure. For example, `/`, `\`, `|`, `_`, and `#` could be preferred for diagonal, vertical, horizontal, or highly textured regions. This typically produces much more recognizable images at lower character densities and would make your project stand out from standard luminance-based converters.
+
+Another nice enhancement would be a **wallpaper composition mode**, where the ASCII art only occupies part of the canvas with tasteful negative space, gradients, logos, or system information. That would make it ideal for creating polished desktop wallpapers rather than simply converting a photo.

@@ -8,7 +8,8 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddImageProcessing(this IServiceCollection services)
     {
         services.AddSingleton<IImageLoader, ImageSharpImageLoader>();
-        services.AddSingleton<IGrayscaleConverter, LuminanceGrayscaleConverter>();
+        services.AddSingleton<IImageResizer, ImageSharpImageResizer>();
+        services.AddSingleton<IImageSharpener, GaussianImageSharpener>();
         return services;
     }
 }

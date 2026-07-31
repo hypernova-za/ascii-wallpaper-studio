@@ -1,5 +1,6 @@
 using ASCIIWallpaperStudio.Core.Interfaces;
 using ASCIIWallpaperStudio.Core.Models;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -9,8 +10,13 @@ namespace ASCIIWallpaperStudio.App.ViewModels;
 
 public sealed partial class MainWindowViewModel : ObservableObject
 {
+    private const int DebounceMilliseconds = 200;
+
     private readonly IAsciiPipeline _pipeline;
     private readonly IStorageProvider _storageProvider;
+
+    private string? _currentImagePath;
+    private CancellationTokenSource? _pendingCts;
 
     [ObservableProperty]
     private Bitmap? _sourceImage;
@@ -23,6 +29,32 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
     [ObservableProperty]
     private bool _isBusy;
+
+    [ObservableProperty]
+    private int _columns = PipelineOptions.Default.Columns;
+
+    [ObservableProperty]
+    private float _contrast = PipelineOptions.Default.Contrast;
+
+    [ObservableProperty]
+    private float _brightness = PipelineOptions.Default.Brightness;
+
+    [ObservableProperty]
+    private float _gamma = PipelineOptions.Default.Gamma;
+
+    [ObservableProperty]
+    private float _sharpenAmount = PipelineOptions.Default.SharpenAmount;
+
+    [ObservableProperty]
+    private AsciiCharacterSet _selectedCharacterSet = AsciiCharacterSet.Classic;
+
+    [ObservableProperty]
+    private Color _textColor = Colors.White;
+
+    [ObservableProperty]
+    private Color _backgroundColor = Colors.Black;
+
+    public IReadOnlyList<AsciiCharacterSet> CharacterSetPresets => AsciiCharacterSet.Presets;
 
     public MainWindowViewModel(IAsciiPipeline pipeline, IStorageProvider storageProvider)
     {
@@ -50,24 +82,88 @@ public sealed partial class MainWindowViewModel : ObservableObject
             return;
         }
 
-        await ConvertAsync(files[0].Path.LocalPath);
+        var path = files[0].Path.LocalPath;
+
+        _pendingCts?.Cancel();
+        _pendingCts?.Dispose();
+        _pendingCts = null;
+
+        try
+        {
+            SourceImage = new Bitmap(path);
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Failed to load image: {ex.Message}";
+            return;
+        }
+
+        _currentImagePath = path;
+        await ConvertAsync(path, CancellationToken.None);
     }
 
-    private async Task ConvertAsync(string path)
+    partial void OnColumnsChanged(int value) => ScheduleConversion();
+
+    partial void OnContrastChanged(float value) => ScheduleConversion();
+
+    partial void OnBrightnessChanged(float value) => ScheduleConversion();
+
+    partial void OnGammaChanged(float value) => ScheduleConversion();
+
+    partial void OnSharpenAmountChanged(float value) => ScheduleConversion();
+
+    partial void OnSelectedCharacterSetChanged(AsciiCharacterSet value) => ScheduleConversion();
+
+    partial void OnTextColorChanged(Color value) => ScheduleConversion();
+
+    partial void OnBackgroundColorChanged(Color value) => ScheduleConversion();
+
+    private void ScheduleConversion()
+    {
+        if (_currentImagePath is null)
+        {
+            return;
+        }
+
+        _pendingCts?.Cancel();
+        _pendingCts?.Dispose();
+        var cts = new CancellationTokenSource();
+        _pendingCts = cts;
+
+        _ = DebounceAndConvertAsync(_currentImagePath, cts.Token);
+    }
+
+    private async Task DebounceAndConvertAsync(string path, CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(DebounceMilliseconds, token);
+            await ConvertAsync(path, token);
+        }
+        catch (OperationCanceledException)
+        {
+            // Superseded by a newer change — not a failure.
+        }
+    }
+
+    private async Task ConvertAsync(string path, CancellationToken cancellationToken)
     {
         try
         {
             IsBusy = true;
             StatusMessage = "Converting...";
 
-            SourceImage = new Bitmap(path);
-
-            var pngBytes = await _pipeline.RunAsync(path, PipelineOptions.Default);
+            var options = BuildOptions();
+            var pngBytes = await _pipeline.RunAsync(path, options, cancellationToken);
 
             using var stream = new MemoryStream(pngBytes);
             AsciiPreview = new Bitmap(stream);
 
-            StatusMessage = $"Done ({PipelineOptions.Default.Columns} columns, {PipelineOptions.Default.CharacterSet.Name} charset).";
+            StatusMessage = $"Done ({options.Columns} columns, {options.CharacterSet.Name} charset).";
+        }
+        catch (OperationCanceledException)
+        {
+            // Superseded by a newer change — not a failure, leave StatusMessage as-is.
         }
         catch (Exception ex)
         {
@@ -78,4 +174,16 @@ public sealed partial class MainWindowViewModel : ObservableObject
             IsBusy = false;
         }
     }
+
+    private PipelineOptions BuildOptions() => PipelineOptions.Default with
+    {
+        Columns = Columns,
+        CharacterSet = SelectedCharacterSet,
+        Contrast = Contrast,
+        Brightness = Brightness,
+        Gamma = Gamma,
+        SharpenAmount = SharpenAmount,
+        TextColor = new RgbaColor(TextColor.R, TextColor.G, TextColor.B, TextColor.A),
+        BackgroundColor = new RgbaColor(BackgroundColor.R, BackgroundColor.G, BackgroundColor.B, BackgroundColor.A),
+    };
 }
