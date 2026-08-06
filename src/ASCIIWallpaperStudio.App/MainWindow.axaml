@@ -89,27 +89,27 @@
                     <StackPanel>
                         <TextBlock Classes="GroupHeader" Text="TONE"/>
                         <WrapPanel Orientation="Horizontal">
-                            <StackPanel Width="160" Margin="0,0,16,8">
+                            <StackPanel Width="160" Margin="0,0,16,8" Spacing="4">
                                 <TextBlock Text="{Binding Columns, StringFormat='Columns: {0}'}"/>
                                 <Slider Minimum="40" Maximum="600" Value="{Binding Columns}"/>
                             </StackPanel>
 
-                            <StackPanel Width="160" Margin="0,0,16,8">
+                            <StackPanel Width="160" Margin="0,0,16,8" Spacing="4">
                                 <TextBlock Text="{Binding Contrast, StringFormat='Contrast: {0:0.00}'}"/>
                                 <Slider Minimum="0" Maximum="2" Value="{Binding Contrast}"/>
                             </StackPanel>
 
-                            <StackPanel Width="160" Margin="0,0,16,8">
+                            <StackPanel Width="160" Margin="0,0,16,8" Spacing="4">
                                 <TextBlock Text="{Binding Brightness, StringFormat='Brightness: {0:0}'}"/>
                                 <Slider Minimum="-255" Maximum="255" Value="{Binding Brightness}"/>
                             </StackPanel>
 
-                            <StackPanel Width="160" Margin="0,0,16,8">
+                            <StackPanel Width="160" Margin="0,0,16,8" Spacing="4">
                                 <TextBlock Text="{Binding Gamma, StringFormat='Gamma: {0:0.00}'}"/>
                                 <Slider Minimum="0.1" Maximum="3" Value="{Binding Gamma}"/>
                             </StackPanel>
 
-                            <StackPanel Width="160" Margin="0,0,0,8">
+                            <StackPanel Width="160" Margin="0,0,0,8" Spacing="4">
                                 <TextBlock Text="{Binding SharpenAmount, StringFormat='Sharpen: {0:0.0}'}"/>
                                 <Slider Minimum="0" Maximum="10" Value="{Binding SharpenAmount}"/>
                             </StackPanel>
@@ -121,7 +121,7 @@
                     <StackPanel>
                         <TextBlock Classes="GroupHeader" Text="CHARACTER &amp; COLOR"/>
                         <WrapPanel Orientation="Horizontal">
-                            <StackPanel Width="160" Margin="0,0,16,8">
+                            <StackPanel Width="160" Margin="0,0,16,8" Spacing="4">
                                 <TextBlock Text="Character Set"/>
                                 <ComboBox ItemsSource="{Binding CharacterSetPresets}" SelectedItem="{Binding SelectedCharacterSet}" HorizontalAlignment="Stretch">
                                     <ComboBox.ItemTemplate>
@@ -132,7 +132,7 @@
                                 </ComboBox>
                             </StackPanel>
 
-                            <StackPanel Width="140" Margin="0,0,16,8">
+                            <StackPanel Width="140" Margin="0,0,16,8" Spacing="4">
                                 <TextBlock Text="Color Mode"/>
                                 <ComboBox ItemsSource="{Binding ColorModeOptions}" SelectedItem="{Binding SelectedColorMode}" HorizontalAlignment="Stretch">
                                     <ComboBox.ItemTemplate>
@@ -143,12 +143,12 @@
                                 </ComboBox>
                             </StackPanel>
 
-                            <StackPanel Width="110" Margin="0,0,16,8" IsVisible="{Binding IsMonochromeMode}">
+                            <StackPanel Width="130" Margin="0,0,16,8" Spacing="4" IsVisible="{Binding IsMonochromeMode}">
                                 <TextBlock Text="Text Color"/>
                                 <ColorPicker Color="{Binding TextColor}"/>
                             </StackPanel>
 
-                            <StackPanel Width="110" Margin="0,0,0,8">
+                            <StackPanel Width="130" Margin="0,0,0,8" Spacing="4">
                                 <TextBlock Text="Background Color"/>
                                 <ColorPicker Color="{Binding BackgroundColor}"/>
                             </StackPanel>
@@ -160,7 +160,7 @@
                     <StackPanel>
                         <TextBlock Classes="GroupHeader" Text="OUTPUT"/>
                         <WrapPanel Orientation="Horizontal">
-                            <StackPanel Width="200" Margin="0,0,16,8">
+                            <StackPanel Width="200" Margin="0,0,16,8" Spacing="4">
                                 <TextBlock Text="Wallpaper Resolution"/>
                                 <ComboBox ItemsSource="{Binding ResolutionOptions}" SelectedItem="{Binding SelectedResolution}" HorizontalAlignment="Stretch">
                                     <ComboBox.ItemTemplate>
@@ -171,17 +171,17 @@
                                 </ComboBox>
                             </StackPanel>
 
-                            <StackPanel Width="90" Margin="0,0,16,8" IsVisible="{Binding IsCustomResolution}">
+                            <StackPanel Width="90" Margin="0,0,16,8" Spacing="4" IsVisible="{Binding IsCustomResolution}">
                                 <TextBlock Text="Custom Width"/>
                                 <NumericUpDown Value="{Binding CustomWidth}" Minimum="1" Maximum="16000" Increment="10" FormatString="0"/>
                             </StackPanel>
 
-                            <StackPanel Width="90" Margin="0,0,16,8" IsVisible="{Binding IsCustomResolution}">
+                            <StackPanel Width="90" Margin="0,0,16,8" Spacing="4" IsVisible="{Binding IsCustomResolution}">
                                 <TextBlock Text="Custom Height"/>
                                 <NumericUpDown Value="{Binding CustomHeight}" Minimum="1" Maximum="16000" Increment="10" FormatString="0"/>
                             </StackPanel>
 
-                            <StackPanel Width="140" Margin="0,0,0,8" IsVisible="{Binding IsWallpaperModeActive}">
+                            <StackPanel Width="140" Margin="0,0,0,8" Spacing="4" IsVisible="{Binding IsWallpaperModeActive}">
                                 <TextBlock Text="Crop Mode"/>
                                 <ComboBox ItemsSource="{Binding CropModeOptions}" SelectedItem="{Binding SelectedCropMode}" HorizontalAlignment="Stretch"/>
                             </StackPanel>
