@@ -21,6 +21,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\ASCIIWallpaperStudio.Core\ASCIIWallpaperStudio.Core.csproj" />
     <ProjectReference Include="..\..\src\ASCIIWallpaperStudio.ImageProcessing\ASCIIWallpaperStudio.ImageProcessing.csproj" />
+    <ProjectReference Include="..\..\src\ASCIIWallpaperStudio.Rendering\ASCIIWallpaperStudio.Rendering.csproj" />
+    <ProjectReference Include="..\..\src\ASCIIWallpaperStudio.App\ASCIIWallpaperStudio.App.csproj" />
   </ItemGroup>
 
 </Project>

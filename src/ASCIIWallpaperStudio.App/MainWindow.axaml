@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:ASCIIWallpaperStudio.App.ViewModels"
         xmlns:models="using:ASCIIWallpaperStudio.Core.Models"
+        xmlns:controls="using:ASCIIWallpaperStudio.App.Controls"
         x:Class="ASCIIWallpaperStudio.App.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="ASCII Wallpaper Studio"
@@ -9,13 +10,20 @@
     <Grid ColumnDefinitions="*,*" Margin="12" RowDefinitions="Auto,*,Auto">
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
             <Button Content="Open Image..." Command="{Binding PickImageCommand}" IsEnabled="{Binding !IsBusy}"/>
+            <Button Content="Save Image..." Command="{Binding SaveImageCommand}"/>
             <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="Gray"/>
         </StackPanel>
 
         <DockPanel Grid.Row="1" Grid.Column="0" Margin="0,0,6,0">
             <TextBlock DockPanel.Dock="Top" Text="Source Image" Margin="0,0,0,8" FontWeight="Bold"/>
-            <Border BorderBrush="Gray" BorderThickness="1">
-                <Image Source="{Binding SourceImage}" Stretch="Uniform"/>
+            <Border x:Name="SourceImageBorder" BorderBrush="Gray" BorderThickness="1" DragDrop.AllowDrop="True">
+                <Grid>
+                    <Image Source="{Binding SourceImage}" Stretch="Uniform"/>
+                    <controls:CropOverlay IsVisible="{Binding IsManualCropActive}"
+                                          SourceBitmap="{Binding SourceImage}"
+                                          TargetAspectRatio="{Binding EffectiveTargetAspectRatio}"
+                                          NormalizedRect="{Binding ManualCropRect, Mode=TwoWay}"/>
+                </Grid>
             </Border>
         </DockPanel>
 
@@ -64,7 +72,12 @@
                     </ComboBox>
                 </StackPanel>
 
-                <StackPanel Width="110" Margin="0,0,16,8">
+                <StackPanel Width="140" Margin="0,0,16,8">
+                    <TextBlock Text="Color Mode"/>
+                    <ComboBox ItemsSource="{Binding ColorModeOptions}" SelectedItem="{Binding SelectedColorMode}" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+
+                <StackPanel Width="110" Margin="0,0,16,8" IsVisible="{Binding IsMonochromeMode}">
                     <TextBlock Text="Text Color"/>
                     <ColorPicker Color="{Binding TextColor}"/>
                 </StackPanel>
@@ -72,6 +85,32 @@
                 <StackPanel Width="110" Margin="0,0,16,8">
                     <TextBlock Text="Background Color"/>
                     <ColorPicker Color="{Binding BackgroundColor}"/>
+                </StackPanel>
+
+                <StackPanel Width="200" Margin="0,0,16,8">
+                    <TextBlock Text="Wallpaper Resolution"/>
+                    <ComboBox ItemsSource="{Binding ResolutionOptions}" SelectedItem="{Binding SelectedResolution}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:WallpaperResolution">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Width="90" Margin="0,0,16,8" IsVisible="{Binding IsCustomResolution}">
+                    <TextBlock Text="Custom Width"/>
+                    <NumericUpDown Value="{Binding CustomWidth}" Minimum="1" Maximum="16000" Increment="10" FormatString="0"/>
+                </StackPanel>
+
+                <StackPanel Width="90" Margin="0,0,16,8" IsVisible="{Binding IsCustomResolution}">
+                    <TextBlock Text="Custom Height"/>
+                    <NumericUpDown Value="{Binding CustomHeight}" Minimum="1" Maximum="16000" Increment="10" FormatString="0"/>
+                </StackPanel>
+
+                <StackPanel Width="140" Margin="0,0,16,8" IsVisible="{Binding IsWallpaperModeActive}">
+                    <TextBlock Text="Crop Mode"/>
+                    <ComboBox ItemsSource="{Binding CropModeOptions}" SelectedItem="{Binding SelectedCropMode}" HorizontalAlignment="Stretch"/>
                 </StackPanel>
             </WrapPanel>
         </Border>

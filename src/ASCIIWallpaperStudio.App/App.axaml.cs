@@ -22,7 +22,8 @@ public partial class App : Application
         {
             var window = new MainWindow();
             var pipeline = Services.GetRequiredService<IAsciiPipeline>();
-            window.DataContext = new MainWindowViewModel(pipeline, window.StorageProvider);
+            var imageLoader = Services.GetRequiredService<IImageLoader>();
+            window.DataContext = new MainWindowViewModel(pipeline, window.StorageProvider, imageLoader);
             desktop.MainWindow = window;
         }
 

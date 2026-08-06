@@ -10,6 +10,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IImageLoader, ImageSharpImageLoader>();
         services.AddSingleton<IImageResizer, ImageSharpImageResizer>();
         services.AddSingleton<IImageSharpener, GaussianImageSharpener>();
+        services.AddSingleton<IImageCropper, ImageSharpImageCropper>();
         return services;
     }
 }
