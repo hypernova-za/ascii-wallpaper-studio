@@ -1,3 +1,4 @@
+using System.Reflection;
 using ASCIIWallpaperStudio.App.Imaging;
 using ASCIIWallpaperStudio.App.Services;
 using ASCIIWallpaperStudio.Core.Interfaces;
@@ -13,6 +14,10 @@ namespace ASCIIWallpaperStudio.App.ViewModels;
 public sealed partial class MainWindowViewModel : ObservableObject
 {
     private const int DebounceMilliseconds = 200;
+
+    public string VersionText { get; } = $"v{Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0"}";
+
+    public string CopyrightText { get; } = $"© {DateTime.Now.Year} n5x";
 
     private readonly IAsciiPipeline _pipeline;
     private readonly IStorageProvider _storageProvider;

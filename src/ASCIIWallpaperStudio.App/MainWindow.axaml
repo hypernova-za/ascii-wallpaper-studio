@@ -18,7 +18,7 @@
         <KeyBinding Gesture="Ctrl+Shift+R" Command="{Binding ResetSettingsCommand}"/>
         <KeyBinding Gesture="Meta+Shift+R" Command="{Binding ResetSettingsCommand}"/>
     </Window.KeyBindings>
-    <Grid ColumnDefinitions="*,*" Margin="12" RowDefinitions="Auto,*,Auto">
+    <Grid ColumnDefinitions="*,*" Margin="12" RowDefinitions="Auto,*,Auto,Auto">
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
             <Button Classes="accent" Command="{Binding PickImageCommand}" IsEnabled="{Binding !IsBusy}">
                 <StackPanel Classes="IconButtonContent">
@@ -191,5 +191,12 @@
 
             </WrapPanel>
         </Border>
+
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="6"
+                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,8,0,0">
+            <TextBlock Text="{Binding CopyrightText}" Foreground="Gray" FontSize="11" VerticalAlignment="Center"/>
+            <HyperlinkButton NavigateUri="https://www.n5x.co.za" Content="n5x.co.za" FontSize="11" Padding="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding VersionText}" Foreground="Gray" FontSize="11" VerticalAlignment="Center"/>
+        </StackPanel>
     </Grid>
 </Window>
