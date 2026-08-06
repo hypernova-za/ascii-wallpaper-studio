@@ -7,6 +7,7 @@
         x:Class="ASCIIWallpaperStudio.App.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="ASCII Wallpaper Studio"
+        Icon="avares://ASCIIWallpaperStudio.App/Assets/icon.ico"
         Width="1200" Height="850">
     <Window.KeyBindings>
         <KeyBinding Gesture="Ctrl+O" Command="{Binding PickImageCommand}"/>
