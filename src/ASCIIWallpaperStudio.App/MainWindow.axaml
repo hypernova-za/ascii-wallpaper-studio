@@ -3,6 +3,7 @@
         xmlns:vm="using:ASCIIWallpaperStudio.App.ViewModels"
         xmlns:models="using:ASCIIWallpaperStudio.Core.Models"
         xmlns:controls="using:ASCIIWallpaperStudio.App.Controls"
+        xmlns:converters="using:ASCIIWallpaperStudio.App.Converters"
         x:Class="ASCIIWallpaperStudio.App.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="ASCII Wallpaper Studio"
@@ -35,10 +36,13 @@
         </DockPanel>
 
         <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="Gray" BorderThickness="1" Margin="0,12,0,0" Padding="12">
+            <DockPanel>
+            <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,8,0,0"
+                    Content="Reset Settings" Command="{Binding ResetSettingsCommand}"/>
             <WrapPanel Orientation="Horizontal">
                 <StackPanel Width="160" Margin="0,0,16,8">
                     <TextBlock Text="{Binding Columns, StringFormat='Columns: {0}'}"/>
-                    <Slider Minimum="40" Maximum="400" Value="{Binding Columns}"/>
+                    <Slider Minimum="40" Maximum="600" Value="{Binding Columns}"/>
                 </StackPanel>
 
                 <StackPanel Width="160" Margin="0,0,16,8">
@@ -74,7 +78,13 @@
 
                 <StackPanel Width="140" Margin="0,0,16,8">
                     <TextBlock Text="Color Mode"/>
-                    <ComboBox ItemsSource="{Binding ColorModeOptions}" SelectedItem="{Binding SelectedColorMode}" HorizontalAlignment="Stretch"/>
+                    <ComboBox ItemsSource="{Binding ColorModeOptions}" SelectedItem="{Binding SelectedColorMode}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:ColorMode">
+                                <TextBlock Text="{Binding Converter={x:Static converters:ColorModeDisplayConverter.Instance}}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                 </StackPanel>
 
                 <StackPanel Width="110" Margin="0,0,16,8" IsVisible="{Binding IsMonochromeMode}">
@@ -113,6 +123,7 @@
                     <ComboBox ItemsSource="{Binding CropModeOptions}" SelectedItem="{Binding SelectedCropMode}" HorizontalAlignment="Stretch"/>
                 </StackPanel>
             </WrapPanel>
+            </DockPanel>
         </Border>
     </Grid>
 </Window>

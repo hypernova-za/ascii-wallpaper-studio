@@ -118,7 +118,7 @@ public class AsciiPipelineTests
     }
 
     [Fact]
-    public async Task FullRgb_SamplesColorAndFlowsIntoRenderOptions()
+    public async Task RGB_SamplesColorAndFlowsIntoRenderOptions()
     {
         var callOrder = new List<string>();
         var loader = new FakeImageLoader(SolidColor(200, 100), callOrder);
@@ -127,7 +127,7 @@ public class AsciiPipelineTests
         var (tonal, sharpener, resizer, grayscale, colorSampler, mapper, renderer) = FakeStages.Create(callOrder);
         var pipeline = new AsciiPipeline(loader, cropCalculator, cropper, tonal, sharpener, resizer, grayscale, colorSampler, mapper, renderer);
 
-        var options = PipelineOptions.Default with { Columns = 100, ColorMode = ColorMode.FullRgb };
+        var options = PipelineOptions.Default with { Columns = 100, ColorMode = ColorMode.Rgb };
         await pipeline.RunAsync("irrelevant.png", options);
 
         Assert.True(colorSampler.WasCalled);

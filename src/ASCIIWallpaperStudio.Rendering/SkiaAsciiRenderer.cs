@@ -92,7 +92,7 @@ public sealed class SkiaAsciiRenderer : IAsciiRenderer
         var rawFittedSize = baselineSize * (desiredCellWidth / baseline.CellWidth);
 
         // Quantized to 0.1pt (visually lossless) so the font cache's key cardinality stays bounded across
-        // live-preview slider drags (Columns 40-400, arbitrary Custom target widths).
+        // live-preview slider drags (Columns 40-600, arbitrary Custom target widths).
         var fittedSize = Math.Clamp(MathF.Round(rawFittedSize, 1), MinFittedFontSize, MaxFittedFontSize);
 
         return _fontCache.GetOrAdd((family, fittedSize), CreateFont);

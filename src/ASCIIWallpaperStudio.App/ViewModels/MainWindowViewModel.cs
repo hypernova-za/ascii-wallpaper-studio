@@ -58,7 +58,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsMonochromeMode))]
-    private ColorMode _selectedColorMode = ColorMode.Monochrome;
+    private ColorMode _selectedColorMode = ColorMode.Rgb;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsWallpaperModeActive))]
@@ -171,6 +171,25 @@ public sealed partial class MainWindowViewModel : ObservableObject
     }
 
     private bool CanSaveImage => LastRenderedPng is not null;
+
+    [RelayCommand]
+    private void ResetSettings()
+    {
+        Columns = PipelineOptions.Default.Columns;
+        Contrast = PipelineOptions.Default.Contrast;
+        Brightness = PipelineOptions.Default.Brightness;
+        Gamma = PipelineOptions.Default.Gamma;
+        SharpenAmount = PipelineOptions.Default.SharpenAmount;
+        SelectedCharacterSet = AsciiCharacterSet.Classic;
+        TextColor = Colors.White;
+        BackgroundColor = Colors.Black;
+        SelectedColorMode = ColorMode.Rgb;
+        SelectedResolution = WallpaperResolution.None;
+        CustomWidth = 1920;
+        CustomHeight = 1080;
+        SelectedCropMode = CropMode.Fill;
+        ManualCropRect = NormalizedRect.FullFrame;
+    }
 
     /// <summary>Loads an image from disk into both the Source Image preview and the pipeline. Shared by the
     /// file picker and drag-and-drop so neither duplicates the cancel/preview/reseed/convert sequence.</summary>

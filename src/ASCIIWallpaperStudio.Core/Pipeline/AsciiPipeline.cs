@@ -77,7 +77,7 @@ public sealed class AsciiPipeline : IAsciiPipeline
         cancellationToken.ThrowIfCancellationRequested();
 
         var grayscale = _grayscaleConverter.Convert(image);
-        var cellColors = options.ColorMode == ColorMode.FullRgb ? _colorGridSampler.Sample(image) : null;
+        var cellColors = options.ColorMode == ColorMode.Rgb ? _colorGridSampler.Sample(image) : null;
         var grid = _asciiMapper.Map(grayscale, options.CharacterSet);
         var renderOptions = new RenderOptions(
             options.FontFamily,
