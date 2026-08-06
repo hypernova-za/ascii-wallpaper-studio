@@ -1,4 +1,5 @@
 using ASCIIWallpaperStudio.App.Imaging;
+using ASCIIWallpaperStudio.App.Services;
 using ASCIIWallpaperStudio.Core.Interfaces;
 using ASCIIWallpaperStudio.Core.Models;
 using Avalonia.Media;
@@ -16,6 +17,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private readonly IAsciiPipeline _pipeline;
     private readonly IStorageProvider _storageProvider;
     private readonly IImageLoader _imageLoader;
+    private readonly IPreviewWindowService _previewWindowService;
 
     private string? _currentImagePath;
     private CancellationTokenSource? _pendingCts;
@@ -24,6 +26,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private Bitmap? _sourceImage;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ShowPreviewCommand))]
     private Bitmap? _asciiPreview;
 
     [ObservableProperty]
@@ -113,11 +116,12 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
     public double EffectiveTargetAspectRatio => EffectiveTargetHeight > 0 ? (double)EffectiveTargetWidth / EffectiveTargetHeight : 1.0;
 
-    public MainWindowViewModel(IAsciiPipeline pipeline, IStorageProvider storageProvider, IImageLoader imageLoader)
+    public MainWindowViewModel(IAsciiPipeline pipeline, IStorageProvider storageProvider, IImageLoader imageLoader, IPreviewWindowService previewWindowService)
     {
         _pipeline = pipeline;
         _storageProvider = storageProvider;
         _imageLoader = imageLoader;
+        _previewWindowService = previewWindowService;
     }
 
     [RelayCommand]
@@ -171,6 +175,11 @@ public sealed partial class MainWindowViewModel : ObservableObject
     }
 
     private bool CanSaveImage => LastRenderedPng is not null;
+
+    [RelayCommand(CanExecute = nameof(CanShowPreview))]
+    private void ShowPreview() => _previewWindowService.ShowPreview(AsciiPreview!, BackgroundColor);
+
+    private bool CanShowPreview => AsciiPreview is not null;
 
     [RelayCommand]
     private void ResetSettings()

@@ -12,6 +12,7 @@
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
             <Button Content="Open Image..." Command="{Binding PickImageCommand}" IsEnabled="{Binding !IsBusy}"/>
             <Button Content="Save Image..." Command="{Binding SaveImageCommand}"/>
+            <Button Content="Preview..." Command="{Binding ShowPreviewCommand}"/>
             <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="Gray"/>
         </StackPanel>
 

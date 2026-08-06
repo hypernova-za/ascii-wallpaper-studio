@@ -1,3 +1,4 @@
+using ASCIIWallpaperStudio.App.Services;
 using ASCIIWallpaperStudio.App.ViewModels;
 using ASCIIWallpaperStudio.Core.Interfaces;
 using Avalonia;
@@ -23,7 +24,8 @@ public partial class App : Application
             var window = new MainWindow();
             var pipeline = Services.GetRequiredService<IAsciiPipeline>();
             var imageLoader = Services.GetRequiredService<IImageLoader>();
-            window.DataContext = new MainWindowViewModel(pipeline, window.StorageProvider, imageLoader);
+            var previewWindowService = new PreviewWindowService(window);
+            window.DataContext = new MainWindowViewModel(pipeline, window.StorageProvider, imageLoader, previewWindowService);
             desktop.MainWindow = window;
         }
 
