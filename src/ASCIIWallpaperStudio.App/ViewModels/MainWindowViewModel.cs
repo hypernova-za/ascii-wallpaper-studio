@@ -23,6 +23,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private CancellationTokenSource? _pendingCts;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSourceImageEmpty))]
     private Bitmap? _sourceImage;
 
     [ObservableProperty]
@@ -33,6 +34,8 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private string _statusMessage = "Open an image to generate an ASCII wallpaper preview.";
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveImageCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ShowPreviewCommand))]
     private bool _isBusy;
 
     [ObservableProperty]
@@ -101,6 +104,8 @@ public sealed partial class MainWindowViewModel : ObservableObject
     public IReadOnlyList<CropMode> CropModeOptions { get; } = Enum.GetValues<CropMode>();
 
     public IReadOnlyList<ColorMode> ColorModeOptions { get; } = Enum.GetValues<ColorMode>();
+
+    public bool IsSourceImageEmpty => SourceImage is null;
 
     public bool IsMonochromeMode => SelectedColorMode == ColorMode.Monochrome;
 
@@ -174,12 +179,12 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    private bool CanSaveImage => LastRenderedPng is not null;
+    private bool CanSaveImage => LastRenderedPng is not null && !IsBusy;
 
     [RelayCommand(CanExecute = nameof(CanShowPreview))]
     private void ShowPreview() => _previewWindowService.ShowPreview(AsciiPreview!, BackgroundColor);
 
-    private bool CanShowPreview => AsciiPreview is not null;
+    private bool CanShowPreview => AsciiPreview is not null && !IsBusy;
 
     [RelayCommand]
     private void ResetSettings()
